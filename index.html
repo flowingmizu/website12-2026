@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Miiko Musik — Discover Every Note</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FBF2C0;
+    --plum: #8A4F70;
+    --taupe: #625448;
+    --berry: #B84A7A;
+    --white: #FFFFFF;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Nunito', 'Quicksand', sans-serif;
+    background: var(--cream);
+    color: var(--taupe);
+    line-height: 1.6;
+  }
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+  section { padding: 90px 0; }
+
+  /* NAV */
+  nav {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 20px 24px; max-width: 1100px; margin: 0 auto;
+  }
+  .logo { font-weight: 800; color: var(--plum); font-size: 20px; letter-spacing: 1px; }
+  .nav-links { display: flex; gap: 24px; font-size: 15px; font-weight: 700; }
+  .nav-links a { color: var(--taupe); text-decoration: none; }
+  .nav-links a:hover { color: var(--plum); }
+
+  /* HERO */
+  .hero { padding: 70px 0 90px; }
+  .hero-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 48px; align-items: center; }
+  .eyebrow {
+    font-size: 13px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--plum); font-weight: 800; margin-bottom: 16px;
+  }
+  h1 { font-size: 64px; color: var(--plum); line-height: 1.05; margin-bottom: 24px; font-weight: 800; }
+  .sub { font-size: 20px; max-width: 600px; margin-bottom: 32px; }
+  .buttons { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 18px; }
+  .btn-primary {
+    background: var(--plum); color: var(--white); padding: 15px 30px;
+    border-radius: 50px; font-weight: 800; font-size: 16px; border: none; cursor: pointer;
+    font-family: inherit;
+  }
+  .btn-secondary {
+    background: var(--white); color: var(--taupe); padding: 15px 30px;
+    border-radius: 50px; font-weight: 800; font-size: 16px;
+    border: 2px solid var(--taupe); cursor: pointer; font-family: inherit;
+  }
+  .trust { font-size: 14px; opacity: 0.8; }
+  .hero-visual {
+    background: var(--white); border: 2px dashed var(--taupe);
+    border-radius: 24px; padding: 36px; text-align: center; font-size: 14px;
+  }
+  .preview-row { display: flex; gap: 10px; margin-top: 16px; }
+  .preview-card {
+    flex: 1; background: var(--cream); border-radius: 10px;
+    height: 90px; display: flex; align-items: center; justify-content: center;
+    font-size: 11px; color: var(--taupe); border: 1px solid rgba(98,84,72,0.2);
+  }
+
+  /* PHILOSOPHY */
+  .philosophy { text-align: center; }
+  h2 { font-size: 40px; color: var(--plum); line-height: 1.2; margin-bottom: 24px; font-weight: 800; }
+  .philosophy p { font-size: 19px; max-width: 700px; margin: 0 auto; }
+
+  /* CARDS */
+  .cards-4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; margin-top: 40px; }
+  .cards-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 40px; }
+  .card {
+    background: var(--white); border: 1.5px solid rgba(98,84,72,0.25);
+    border-radius: 16px; padding: 30px;
+  }
+  .card h3 { color: var(--plum); font-size: 22px; margin-bottom: 6px; }
+  .card .tagline { font-weight: 800; font-size: 14px; margin-bottom: 10px; }
+  .card p { font-size: 16px; }
+  .preview-box {
+    background: var(--cream); border: 2px dashed var(--taupe);
+    border-radius: 12px; height: 130px; display: flex;
+    align-items: center; justify-content: center; font-size: 12px; margin-bottom: 16px;
+  }
+
+  /* STEPS */
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-top: 40px; }
+  .num {
+    width: 46px; height: 46px; background: var(--plum); color: var(--white);
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 20px; margin-bottom: 14px;
+  }
+  .step h3 { color: var(--plum); font-size: 21px; margin-bottom: 8px; }
+
+  /* PROOF */
+  .proof { text-align: center; }
+  .quote { font-size: 22px; font-style: italic; max-width: 680px; margin: 0 auto 14px; }
+  .attrib { font-size: 15px; margin-bottom: 18px; }
+  .credential { font-size: 15px; margin-bottom: 28px; }
+
+  /* CLOSING + FOOTER */
+  .closing { text-align: center; }
+  .footer {
+    border-top: 2px solid rgba(98,84,72,0.3);
+    padding: 30px 24px; text-align: center; font-size: 14px;
+  }
+  .footer a { color: var(--taupe); text-decoration: none; margin: 0 8px; }
+
+  @media (max-width: 800px) {
+    .hero-grid, .cards-4, .cards-3, .steps { grid-template-columns: 1fr; }
+    h1 { font-size: 44px; }
+    h2 { font-size: 30px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">MIIKO MUSIK</div>
+  <div class="nav-links">
+    <a href="#workbooks">Workbooks</a>
+    <a href="#app">App</a>
+    <a href="#free">Free Printables</a>
+    <a href="#about">About</a>
+  </div>
+</nav>
+
+<!-- 1. HERO -->
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <div class="eyebrow">Workbooks · App · Free Printables</div>
+      <h1>Discover Every Note.</h1>
+      <p class="sub">Join Miiko the Scottie dog on an interactive, immersive journey through rhythm, melody, and musical styles, designed to nurture young musical minds.</p>
+      <div class="buttons">
+        <button class="btn-primary">Start Exploring</button>
+        <button class="btn-secondary">Download a Free Worksheet</button>
+      </div>
+      <div class="trust">Created by a music educator · Free sample available</div>
+    </div>
+    <div class="hero-visual">
+      [ Miiko mascot here ]
+      <div class="preview-row">
+        <div class="preview-card">Worksheet 1</div>
+        <div class="preview-card">Worksheet 2</div>
+        <div class="preview-card">App Screen</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. PHILOSOPHY -->
+<section class="philosophy">
+  <div class="container">
+    <h2>Learn to bake, not just enjoy the cake.</h2>
+    <p>Every musical concept is an ingredient—rhythm, melody, harmony, notation, style. Our materials are designed so students don't only experience the joy of music, but learn how to mix, match, and compose it themselves. Every approach has its place; ours is built to give young musicians the tools to understand and create.</p>
+  </div>
+</section>
+
+<!-- 3. INGREDIENTS -->
+<section>
+  <div class="container">
+    <h2 style="text-align:center;">Four ingredients. Endless music.</h2>
+    <div class="cards-4">
+      <div class="card"><h3>Rhythm</h3><div class="tagline">The heartbeat of music.</div><p>Students learn pulse, pattern, and movement—then mix rhythms to create their own grooves.</p></div>
+      <div class="card"><h3>Melody</h3><div class="tagline">The voice of music.</div><p>Students explore pitch, contour, and phrasing—then compose melodies that tell a story.</p></div>
+      <div class="card"><h3>Harmony</h3><div class="tagline">The color of music.</div><p>Students discover chords, intervals, and texture—then combine them to build rich musical worlds.</p></div>
+      <div class="card"><h3>Notation &amp; Style</h3><div class="tagline">The language of music.</div><p>Students read, write, and explore musical styles from classical to jazz to world music.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. JOURNEY -->
+<section>
+  <div class="container">
+    <h2 style="text-align:center;">A journey, one note at a time.</h2>
+    <div class="steps">
+      <div class="step"><div class="num">1</div><h3>Discover</h3><p>Meet a new musical concept through playful worksheets and interactive app activities.</p></div>
+      <div class="step"><div class="num">2</div><h3>Understand</h3><p>Practice each ingredient until it becomes second nature—no rushing, no memorizing blindly.</p></div>
+      <div class="step"><div class="num">3</div><h3>Compose</h3><p>Mix, match, and create. Students use what they've learned to make their own music.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. ECOSYSTEM -->
+<section id="workbooks">
+  <div class="container">
+    <h2 style="text-align:center;">Built for every kind of learner.</h2>
+    <div class="cards-3">
+      <div class="card"><div class="preview-box">[ Workbook page ]</div><h3>Workbooks</h3><p>Beautiful, print-ready workbooks that guide students through each musical ingredient.</p></div>
+      <div class="card"><div class="preview-box">[ App screen ]</div><h3>The App</h3><p>Interactive activities that bring concepts to life—on screen, at home, in lessons.</p></div>
+      <div class="card"><div class="preview-box">[ Sample worksheet ]</div><h3>Free Printables</h3><p>Start with a free sample worksheet. No commitment, just a taste.</p></div>
+    </div>
+    <div style="text-align:center; margin-top:40px;">
+      <button class="btn-primary">Explore the Series</button>
+    </div>
+  </div>
+</section>
+
+<!-- 6. PROOF -->
+<section class="proof">
+  <div class="container">
+    <h2>Loved by teachers, parents,<br>and young musicians.</h2>
+    <p class="quote">“[Insert one real testimonial here]”</p>
+    <p class="attrib">— [Name], [Role]</p>
+    <p class="credential">Created by a music educator with [X] years of experience. Designed for ages [X–X].</p>
+    <button class="btn-primary">Download a Free Worksheet</button>
+  </div>
+</section>
+
+<!-- 7. CLOSING -->
+<section class="closing">
+  <div class="container">
+    <h2 style="font-size:32px;">Nurturing young musical minds,<br>one note at a time.</h2>
+    <button class="btn-primary">Start the Journey</button>
+  </div>
+</section>
+
+<footer class="footer">
+  <a href="#">About</a> · <a href="#">Workbooks</a> · <a href="#">App</a> ·
+  <a href="#">Free Printables</a> · <a href="#">Contact</a> ·
+  <a href="#">Instagram</a> · <a href="#">TPT</a>
+</footer>
+
+</body>
+</html>
